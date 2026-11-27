@@ -18,6 +18,7 @@ namespace GYMManagementSystem
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             
             builder.Services.AddScoped<IPlanRepo, PlanRepo>();
+            builder.Services.AddScoped<IMembershipRepo,MembershipRepo >();
             
             var app = builder.Build();
             
