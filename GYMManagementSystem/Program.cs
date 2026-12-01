@@ -1,6 +1,8 @@
 using GYMManagementSystem.Context;
 using GYMManagementSystem.Repositores.Classes;
 using GYMManagementSystem.Repositores.Interfaces;
+using GYMManagementSystem.Services.Classes;
+using GYMManagementSystem.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace GYMManagementSystem
@@ -19,7 +21,7 @@ namespace GYMManagementSystem
             
             builder.Services.AddScoped<IPlanRepo, PlanRepo>();
             builder.Services.AddScoped<IMembershipRepo,MembershipRepo >();
-            
+            builder.Services.AddScoped<IPlanService, PlanService>();
             var app = builder.Build();
             
             // Configure the HTTP request pipeline.
