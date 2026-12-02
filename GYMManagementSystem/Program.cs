@@ -1,4 +1,5 @@
 using GYMManagementSystem.Context;
+using GYMManagementSystem.Profiles;
 using GYMManagementSystem.Repositores.Classes;
 using GYMManagementSystem.Repositores.Interfaces;
 using GYMManagementSystem.Services.Classes;
@@ -20,8 +21,14 @@ namespace GYMManagementSystem
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             
             builder.Services.AddScoped<IPlanRepo, PlanRepo>();
-            builder.Services.AddScoped<IMembershipRepo,MembershipRepo >();
             builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberShipRepository,MemberShipRepository >();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(opt =>
+            {
+                opt.AddProfile<MappingProfile>();
+            });
             var app = builder.Build();
             
             // Configure the HTTP request pipeline.

@@ -22,6 +22,7 @@
                     <input asp-for="Price" type="number" step="0.01" min="0.01" class="input-r" />
                     <span class="addon">EGP</span>
                 </div>
+                <span asp-validation-for="Price"></span>
             </div>
             <div class="field">
                 <label asp-for="DurationDay"></label>
@@ -35,6 +36,7 @@
                 <label asp-for="Description"></label>
                 <textarea asp-for="Description" class="input-r" rows="4"></textarea>
             </div>
+            <span asp-validation-for="Description"></span>
         </div>
     </div>
 
@@ -44,4 +46,7 @@
     </div>
     <div asp-validation-summary="ModelOnly"></div>
 </form>
-
+@section JQValidation{
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>   
+}

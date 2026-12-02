@@ -7,8 +7,8 @@ namespace GYMManagementSystem.Services.Classes
     public class PlanService : IPlanService
     {
         private IPlanRepo _planRepo;
-        private IMembershipRepo _membershipRepo;
-        public PlanService(IPlanRepo planRepo, IMembershipRepo membershipRepo)
+        private IMemberShipRepository _membershipRepo;
+        public PlanService(IPlanRepo planRepo, IMemberShipRepository membershipRepo)
         {
             _planRepo = planRepo;
             _membershipRepo = membershipRepo;
