@@ -1,8 +1,6 @@
 ﻿using GYMManagementSystem.Context;
 using GYMManagementSystem.Entites;
 using GYMManagementSystem.Repositores.Interfaces;
-using Microsoft.EntityFrameworkCore;
-using System.Linq.Expressions;
 
 namespace GYMManagementSystem.Repositores.Classes
 {

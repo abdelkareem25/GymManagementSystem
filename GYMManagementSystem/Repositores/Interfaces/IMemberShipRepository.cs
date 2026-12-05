@@ -5,8 +5,5 @@ namespace GYMManagementSystem.Repositores.Interfaces
 {
     public interface IMemberShipRepository : IGenericRepository<MemberShip>
     {
-        
-       
-    
     }
 }
