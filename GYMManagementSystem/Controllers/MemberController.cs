@@ -84,10 +84,22 @@ namespace GYMManagementSystem.Controllers
             return RedirectToAction("Index");
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id, CancellationToken ct = default)
+        {
+            var memberDetails = await _memberService.GetMemberDetailsByIdAsync(id, ct);
+            if (memberDetails == null)
+            {
+                TempData["ErrorMessage"] = "Member not found.";
+                return RedirectToAction("Index");
+            }
+            return View(memberDetails);
+        }
 
         [HttpPost]
+        [ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Delete(int id, CancellationToken ct = default)
+        public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken ct = default)
         {
             var result = await _memberService.DeleteMemberAsync(id, ct);
             if (!result)

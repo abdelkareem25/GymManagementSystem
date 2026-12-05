@@ -3,9 +3,9 @@ using System.Linq.Expressions;
 
 namespace GYMManagementSystem.Repositores.Interfaces
 {
-    public interface IMemberShipRepository
+    public interface IMemberShipRepository : IGenericRepository<MemberShip>
     {
-        Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct = default);
+        
        
     
     }
