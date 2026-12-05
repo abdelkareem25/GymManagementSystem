@@ -1,8 +1,10 @@
 ﻿using GYMManagementSystem.Entites;
+using GYMManagementSystem.ViewModels.Memberships;
 
 namespace GYMManagementSystem.Services.Interfaces
 {
     public interface IMembershipService
     {
+        Task<IEnumerable<MembershipViewModel>> GetAllMembershipsAsync(CancellationToken ct = default);
     }
 }

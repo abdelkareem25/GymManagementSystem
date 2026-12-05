@@ -2,6 +2,7 @@
 using GYMManagementSystem.Entites;
 using GYMManagementSystem.Repositores.Interfaces;
 using GYMManagementSystem.Services.Interfaces;
+using GYMManagementSystem.ViewModels.Memberships;
 
 namespace GYMManagementSystem.Services.Classes
 {
@@ -16,5 +17,10 @@ namespace GYMManagementSystem.Services.Classes
             _mapper = mapper;
         }
 
+        public async Task<IEnumerable<MembershipViewModel>> GetAllMembershipsAsync(CancellationToken ct = default)
+        {
+            var memberships = await _memberShipRepository.GetAllMembershipsWithMemberWithPlanAsync(ct: ct);
+            return memberships.Select(m => _mapper.Map<MembershipViewModel>(m));
+        }
     }
 }

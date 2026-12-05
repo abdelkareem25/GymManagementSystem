@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using GYMManagementSystem.Entites;
 using GYMManagementSystem.ViewModels.Members;
+using GYMManagementSystem.ViewModels.Memberships;
 
 namespace GYMManagementSystem.Profiles
 {
@@ -9,6 +10,7 @@ namespace GYMManagementSystem.Profiles
         public MappingProfile()
         {
             MapMember();
+            MapMembership();
         }
 
         private void MapMember()
@@ -33,9 +35,9 @@ namespace GYMManagementSystem.Profiles
                     City = src.City
                 }));
             CreateMap<Member, UpdateMemberViewModel>()
-                .ForMember(dest=>dest.BuildingNumber,opt=>opt.MapFrom(src=>src.Address.BuildingNumber))
-                .ForMember(dest=>dest.Street,opt=>opt.MapFrom(src=>src.Address.Street))
-                .ForMember(dest=>dest.City,opt=>opt.MapFrom(src=>src.Address.City));
+                .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
+                .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street))
+                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City));
             CreateMap<UpdateMemberViewModel, Member>()
                 .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
                 {
@@ -44,7 +46,20 @@ namespace GYMManagementSystem.Profiles
                     City = src.City
                 }))
                 .ForMember(dest => dest.Name, opt => opt.Ignore());
-        }
 
+        
+        }
+        private void MapMembership()
+        {
+            CreateMap<MemberShip, MembershipViewModel>()
+                .ForMember(dest => dest.MemberId, opt => opt.MapFrom(src => src.MemberId))
+                .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
+                .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name))
+                .ForMember(dest => dest.StartDate, opt => opt.MapFrom(src => src.StartDate))
+                .ForMember(dest => dest.EndDate, opt => opt.MapFrom(src => src.EndDate))
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src =>
+                    DateTime.Now < src.StartDate ? "Upcoming" :
+                    DateTime.Now >= src.StartDate && DateTime.Now <= src.EndDate ? "Active" : "Expired"));
+        }
     }
 }

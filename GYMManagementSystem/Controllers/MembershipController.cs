@@ -11,9 +11,10 @@ namespace GYMManagementSystem.Controllers
         {
             _membershipService = membershipService;
         }
-        public IActionResult Index()
+        public async Task<IActionResult> Index(CancellationToken ct)
         {
-            return View();
+            var memberships = await _membershipService.GetAllMembershipsAsync(ct: ct);
+            return View(memberships);
         }
     }
 }
