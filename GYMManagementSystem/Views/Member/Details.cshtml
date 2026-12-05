@@ -42,11 +42,11 @@
         </div>
     </div>
 
-    @if (Model.PlanName is not null)
+    @if (Model.Name is not null)
     {
         <div class="panel-dark">
             <h3>Current membership</h3>
-            <div class="big">@Model.PlanName</div>
+            <div class="big">@Model.Name</div>
             <div class="row-kv"><span>Status</span><span>@Model.MembershipStatus</span></div>
             <div class="row-kv"><span>Starts</span><span>@Model.MembershipStartDate</span></div>
             <div class="row-kv"><span>Ends</span><span>@Model.MembershipEndDate</span></div>
