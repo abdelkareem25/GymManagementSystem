@@ -50,7 +50,7 @@ namespace GYMManagementSystem.Services.Classes
             return trainerMapped;
         }
 
-        public async Task<bool> UpdateTrainerAsync(int id, UpdateTrainerViewModel model, CancellationToken ct = default)
+        public async Task<bool> UpdateTrainerAsync(int id, TrainerToUpdateViewModel model, CancellationToken ct = default)
         {
             var existingTrainer = await _trainerRepository.FirstOrDefault(t => t.Id == id, trackChanges: true, ct: ct);
             if (existingTrainer == null) return false;

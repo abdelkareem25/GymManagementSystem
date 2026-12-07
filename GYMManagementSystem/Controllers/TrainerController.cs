@@ -96,7 +96,7 @@ namespace GYMManagementSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Update(int id, UpdateTrainerViewModel model, CancellationToken ct = default)
+        public async Task<IActionResult> Update(int id, TrainerToUpdateViewModel model, CancellationToken ct = default)
         {
             if (!ModelState.IsValid) return View(model);
             var result = await _trainerService.UpdateTrainerAsync(id, model, ct);
