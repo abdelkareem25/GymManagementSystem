@@ -40,8 +40,6 @@ namespace GYMManagementSystem.Controllers
         {
             return View();
         }
-
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateMemberViewModel member, CancellationToken ct = default)
@@ -60,6 +58,7 @@ namespace GYMManagementSystem.Controllers
             TempData["SuccessMessage"] = "Member created successfully.";
             return RedirectToAction("Index");
         }
+
 
         [HttpGet]
         public async Task<IActionResult> Edit(int id, CancellationToken ct = default)
@@ -83,6 +82,7 @@ namespace GYMManagementSystem.Controllers
             TempData["SuccessMessage"] = "Member updated successfully.";
             return RedirectToAction("Index");
         }
+
 
         [HttpGet]
         public async Task<IActionResult> Delete(int id, CancellationToken ct = default)

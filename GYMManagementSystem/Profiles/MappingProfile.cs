@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using GYMManagementSystem.Entites;
+using GYMManagementSystem.Entites.Enums;
 using GYMManagementSystem.ViewModels.Members;
 using GYMManagementSystem.ViewModels.Memberships;
+using GYMManagementSystem.ViewModels.Trainers;
 
 namespace GYMManagementSystem.Profiles
 {
@@ -11,6 +13,7 @@ namespace GYMManagementSystem.Profiles
         {
             MapMember();
             MapMembership();
+            MapTrainer();
         }
 
         private void MapMember()
@@ -60,6 +63,18 @@ namespace GYMManagementSystem.Profiles
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src =>
                     DateTime.Now < src.StartDate ? "Upcoming" :
                     DateTime.Now >= src.StartDate && DateTime.Now <= src.EndDate ? "Active" : "Expired"));
+        }
+        private void MapTrainer()
+        {
+            CreateMap<Trainer, TrainerViewModel>()
+                .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
+                .ForMember(dest => dest.HireDate, opt => opt.MapFrom(src => src.HireDate.ToString("d MMM yyyy")))
+                .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToString("d MMM yyyy")));
+            CreateMap<CreateTrainerViewModel, Trainer>()
+                .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => Enum.Parse<Gender>(src.Gender)))
+                .ForMember(dest => dest.HireDate,opt => opt.MapFrom(src => DateTime.Today));
+
+
         }
     }
 }
