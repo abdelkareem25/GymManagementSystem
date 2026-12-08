@@ -10,7 +10,7 @@ namespace GYMManagementSystem
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -34,7 +34,7 @@ namespace GYMManagementSystem
                 opt.AddProfile<MappingProfile>();
             });
             var app = builder.Build();
-            
+            await app.MigrationAndSeedDataAsync();
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
@@ -47,7 +47,7 @@ namespace GYMManagementSystem
             app.UseRouting();
 
             app.UseAuthorization();
-            //app.UseStaticFiles();
+            app.UseStaticFiles();
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
