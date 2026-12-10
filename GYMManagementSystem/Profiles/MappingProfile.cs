@@ -63,6 +63,9 @@ namespace GYMManagementSystem.Profiles
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src =>
                     DateTime.Now < src.StartDate ? "Upcoming" :
                     DateTime.Now >= src.StartDate && DateTime.Now <= src.EndDate ? "Active" : "Expired"));
+
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
         }
         private void MapTrainer()
         {
