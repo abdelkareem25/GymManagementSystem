@@ -56,6 +56,17 @@ namespace GYMManagementSystem.Controllers
 
         public async Task<IActionResult> Cancel(CancellationToken ct)
         {
+            var result = await _membershipService.CancelMembershipAsync(1, ct);
+            if(result)
+            {
+                TempData["SuccessMeesage"] = "Membership Cancelled Successfuly.";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Can not Cancel Membership.";
+                return RedirectToAction(nameof(Index));
+            }
 
         }
     }
