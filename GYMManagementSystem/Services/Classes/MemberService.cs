@@ -67,6 +67,12 @@ namespace GYMManagementSystem.Services.Classes
             return mappedMember;
         }
 
+        public async Task<string?> GetMemberPictureAsync(int memberId, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.GetPhotoAsync(memberId, ct);
+            return member;
+        }
+
         public async Task<bool> GetMemberToUpdate(int id, CancellationToken ct = default)
         {
             var member = await _memberRepository.UpdateAsync(ct);

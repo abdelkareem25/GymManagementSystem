@@ -2,7 +2,7 @@
 
 namespace GYMManagementSystem.ViewModels.Memberships
 {
-    public class CreateMembershipViewModel
+    public class CreateMemberShipViewModel
     {
         [Range(1,int.MaxValue , ErrorMessage = "Please Choose a Plan")]
         [Display(Name="Plan")]

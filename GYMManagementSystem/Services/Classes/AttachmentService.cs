@@ -85,5 +85,6 @@ namespace GYMManagementSystem.Services.Classes
         }
 
         private string GetFolderPath(string folderName) => Path.Combine(_env.ContentRootPath, folderName);
+    
     }
 }

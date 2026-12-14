@@ -110,5 +110,11 @@ namespace GYMManagementSystem.Controllers
             TempData["SuccessMessage"] = "Member deleted successfully.";
             return RedirectToAction("Index");
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Picture(int Memberid, CancellationToken ct = default)
+        {
+
+        }
     }
 }

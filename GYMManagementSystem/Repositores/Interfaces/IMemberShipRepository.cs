@@ -7,6 +7,6 @@ namespace GYMManagementSystem.Repositores.Interfaces
     {
         Task<List<MemberShip>> GetAllMembershipsWithMemberWithPlanAsync(Expression<Func<MemberShip, bool>> predicate = null, CancellationToken ct = default);
         Task<DateTime?> GetLatestEndDateAsync(int memberId, DateTime now, CancellationToken ct = default);
-
+        
     }
 }
