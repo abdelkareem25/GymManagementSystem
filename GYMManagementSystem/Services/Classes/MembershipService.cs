@@ -40,7 +40,7 @@ namespace GYMManagementSystem.Services.Classes
             return affectedRows > 0;
         }
 
-        public async Task<bool> CreateMembershipAsync(CreateMembershipViewModel model, CancellationToken ct = default)
+        public async Task<bool> CreateMembershipAsync(CreateMemberShipViewModel model, CancellationToken ct = default)
         {
             if(!await _memberRepository.AnyAsync(m => m.Id == model.MemberId , ct))
                 return false;        

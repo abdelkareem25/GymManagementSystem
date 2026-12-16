@@ -27,6 +27,8 @@ namespace GYMManagementSystem.Repositores.Classes
            return await _Set.AnyAsync(predicate, ct);
         }
 
+        public Task<int> CountAsync(Expression<Func<T, bool>> predicate = null, CancellationToken ct = default)
+            => predicate == null ? _Set.CountAsync(ct) : _Set.CountAsync(predicate, ct);
         public async Task<int> DeleteAsync(T member, CancellationToken ct = default)
         {
             _Set.Remove(member);
@@ -43,6 +45,11 @@ namespace GYMManagementSystem.Repositores.Classes
         {
             IQueryable<T> query = _Set.AsNoTracking();
             return await query.ToListAsync(ct);
+        }
+
+        public Task<IEnumerable<T>> GetAllAsync(Expression<Func<T, bool>> predicate, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
         }
 
         public async Task<T> GetByIdAsync(int id, CancellationToken ct = default)

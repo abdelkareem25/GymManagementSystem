@@ -22,7 +22,7 @@ namespace GYMManagementSystem.Controllers
         public async Task<IActionResult> Create(int memberId ,CancellationToken ct)
         {
             await PopulateDropDownList(ct);
-            return View(new CreateMembershipViewModel() {MemberId = memberId ,StartDate = DateTime.Today });
+            return View(new CreateMemberShipViewModel() {MemberId = memberId ,StartDate = DateTime.Today });
         }
 
         private async Task PopulateDropDownList(CancellationToken ct)
@@ -33,7 +33,7 @@ namespace GYMManagementSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(CreateMembershipViewModel model,CancellationToken ct)
+        public async Task<IActionResult> Create(CreateMemberShipViewModel model,CancellationToken ct)
         {
             if(!ModelState.IsValid)
             {

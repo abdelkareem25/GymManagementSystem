@@ -9,11 +9,13 @@ namespace GYMManagementSystem.Controllers
     public class MemberController : Controller
     {
         private readonly IMemberService _memberService;
+        private readonly IAttachmentService _attachment;
         private readonly IMapper _mapper;
 
-        public MemberController(IMemberService memberService ,IMapper mapper)
+        public MemberController(IMemberService memberService,IAttachmentService attachment ,IMapper mapper)
         {
             _memberService = memberService;
+            _attachment = attachment;
             _mapper = mapper;
         }
 
@@ -114,7 +116,22 @@ namespace GYMManagementSystem.Controllers
         [HttpGet]
         public async Task<IActionResult> Picture(int Memberid, CancellationToken ct = default)
         {
-
+            var photo = await _memberService.GetMemberPictureAsync(Memberid, ct);
+            if (photo == null)
+            {
+                TempData["ErrorMessage"] = "Member not found.";
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                var file = _attachment.GetFile(photo,"MembersPictures");
+                if (file == null)
+                {
+                    TempData["ErrorMessage"] = "File not found.";
+                    return RedirectToAction("Index");
+                }
+                return File(file.Value.stream, file.Value.contentType);
+            }
         }
     }
 }
