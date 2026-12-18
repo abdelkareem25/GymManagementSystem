@@ -1,9 +1,11 @@
 using GYMManagementSystem.Context;
+using GYMManagementSystem.Entites.Identity;
 using GYMManagementSystem.Profiles;
 using GYMManagementSystem.Repositores.Classes;
 using GYMManagementSystem.Repositores.Interfaces;
 using GYMManagementSystem.Services.Classes;
 using GYMManagementSystem.Services.Interfaces;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace GYMManagementSystem
@@ -19,21 +21,37 @@ namespace GYMManagementSystem
             
             builder.Services.AddDbContext<GYM_DbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-            
-            builder.Services.AddScoped<IPlanRepo, PlanRepo>();
+
+            #region Repositorys
             builder.Services.AddScoped<IPlanService, PlanService>();
-            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
-            builder.Services.AddScoped<IMemberShipRepository,MemberShipRepository >();
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<IMembershipService, MembershipService>();
-            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
+
+            #endregion
+
+            #region Services
+            builder.Services.AddScoped<IPlanRepo, PlanRepo>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             builder.Services.AddAutoMapper(opt =>
             {
                 opt.AddProfile<MappingProfile>();
             });
+            #endregion
+
+            #region Identity
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+            {
+                options.Password.RequireDigit = true;
+                options.Password.RequireLowercase = true;
+                options.User.RequireUniqueEmail = true;
+            }).AddEntityFrameworkStores<GYM_DbContext>().AddDefaultTokenProviders();
+            #endregion
+
             var app = builder.Build();
             await app.MigrationAndSeedDataAsync();
             // Configure the HTTP request pipeline.
